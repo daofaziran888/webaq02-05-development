@@ -52,6 +52,7 @@ npm run build
 | 实地拍照 | `photo` | 实地拍照 | 照片编号、拍摄对象、拍摄方位 |
 | 仪器台账 | `instrument` | 仪器台账 | 仪器编号、检定日期、精度等级 |
 | 标石记录 | `monument` | 标石记录 | 点号、标石类型、埋设日期 |
+| 标石复查 | `recheck` | 标石复查 | 复查地点、标石登记编号、测线、采用照片 |
 | 坐标转换 | `transform` | 坐标转换 | 源坐标系、目标系、转换参数 |
 | 界址记录 | `boundary` | 界址记录 | 界址点号、相邻宗地、边长距离 |
 | 内业审查 | `review` | 内业审查 | 图幅编号、审查结论、审查人员 |
@@ -64,9 +65,13 @@ npm run build
 ## 约定
 
 - 所有模块共享 `frontend/src/views/WorkbenchView.vue|tsx`，读写统一走
-  `frontend/src/api/local-service.ts`。
+  `frontend/src/api/local-service.ts`；标石复查使用专用视图
+  `frontend/src/views/RecheckView.vue`（从实际标石登记发起复查，核对物证后办理现场可用性确认）。
 - 字段、状态、动作与流转目标集中在 `frontend/src/data/modules.ts`；示例数据在
   `frontend/src/data/seed.ts`。
 - 状态流转由 `local-service.ts` 统一落盘，模块级字段校验和动作规则在
-  `frontend/src/domain/<模块>.ts`，共享页面不写业务判断。
+  `frontend/src/domain/<模块>.ts`，共享页面不写业务判断。复查的物证核对规则在
+  `frontend/src/domain/recheck.ts`，物证链解析在 `frontend/src/domain/recheck-evidence.ts`。
+- 首屏只打包概览与框架代码：工作台、复查视图、领域模块、跨模块分析、写操作都按需加载；
+  标石图与现场照片面板（`RecheckEvidence.vue`）展开物证时才传输。
 - 想回到初始数据：清掉浏览器里 `survey-field-desk:entries` 这一项，或调用 `resetModule(模块)`。

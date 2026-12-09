@@ -21,5 +21,7 @@ export default defineConfig({
     outDir: 'dist',
     rollupOptions: { input: { app: 'index.html', desk: 'desk.html' } },
     sourcemap: false,
+    // 目标浏览器为新版 Chromium，动态 import 原生可用，不再注入 modulepreload 辅助代码
+    modulePreload: false,
   },
 })

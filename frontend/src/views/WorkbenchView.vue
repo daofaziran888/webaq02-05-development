@@ -139,7 +139,6 @@ import {
   runAction as applyAction,
 } from '@/api/local-service'
 import type { EntryRow } from '@/data/types'
-import { executeAllFlows } from '@/domain/cross-module'
 import type { CrossModuleFlow } from '@/domain/cross-module'
 
 const props = defineProps<{ moduleKey: string }>()
@@ -173,7 +172,9 @@ const statusSummary = computed(() =>
 const allFlows = ref<CrossModuleFlow[]>([])
 
 function refreshCrossModule() {
-  allFlows.value = executeAllFlows()
+  void import('@/domain/cross-module').then(({ executeAllFlows }) => {
+    allFlows.value = executeAllFlows()
+  })
 }
 
 const relevantFlows = computed(() => {

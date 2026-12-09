@@ -315,8 +315,8 @@ export function flowMonumentControlBind(): CrossModuleOutput[] {
       targetModule: 'control',
       targetId: matchedControl ? Number(matchedControl.id) : 0,
       summary: matchedControl
-        ? `标石 ${mon['点号']} (${mon['标石类型']}) 已标记控制点 ${matchedControl['点号']}， 埋设 ${mon['埋设日期']}`
-        : `标石 ${mon['点号']} 未匹配控制点记录`,
+        ? `标石登记 ${mon['登记编号']}（${mon['点号']} ${mon['标石类型']}，埋设 ${mon['埋设日期']}）已标记控制点 ${matchedControl['点号']}`
+        : `标石登记 ${mon['登记编号']}（${mon['点号']}）未匹配控制点记录`,
       status: matchedControl ? 'linked' : 'unlinked',
     })
   }
